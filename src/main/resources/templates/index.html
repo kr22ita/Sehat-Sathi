@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Sehat-Sathi (Demo)</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<div class="container">
+  <h1>Sehat-Sathi — Demo</h1>
+  <p>Patients, Doctors, Appointments + ASHA Worker role</p>
+
+  <div class="tabs">
+    <button onclick="showTab('patients')">Patients</button>
+    <button onclick="showTab('doctors')">Doctors</button>
+    <button onclick="showTab('appointments')">Appointments</button>
+  </div>
+
+  <!-- Patients -->
+  <div id="patients" class="tab">
+    <h2>Patient Registration</h2>
+    <form id="patientForm">
+      <label>Name<br/><input id="name" required/></label><br/>
+      <label>Age<br/><input id="age" type="number" min="0" required/></label><br/>
+      <label>Symptoms<br/>
+        <textarea id="symptoms" rows="4" placeholder="Type or use voice input..."></textarea>
+      </label><br/>
+      <label><input type="checkbox" id="asha"/> Registered by ASHA Worker</label><br/>
+      <button id="voiceBtn" type="button">🎤 Voice Input</button>
+      <button type="submit">Save</button>
+    </form>
+    <h3>Saved Patients</h3>
+    <ul id="patientsList"></ul>
+  </div>
+
+  <!-- Doctors -->
+  <div id="doctors" class="tab" style="display:none;">
+    <h2>Doctor Registration</h2>
+    <form id="doctorForm">
+      <label>Name<br/><input id="dname" required/></label><br/>
+      <label>Specialization<br/><input id="dspec" required/></label><br/>
+      <label>Availability<br/><input id="davail" required/></label><br/>
+      <button type="submit">Save</button>
+    </form>
+    <h3>Doctors List</h3>
+    <ul id="doctorsList"></ul>
+  </div>
+
+  <!-- Appointments -->
+  <div id="appointments" class="tab" style="display:none;">
+    <h2>Book Appointment</h2>
+    <form id="appointmentForm">
+      <label>Patient ID<br/><input id="apid" required/></label><br/>
+      <label>Doctor ID<br/><input id="adid" required/></label><br/>
+      <label>Reason<br/><input id="areason" required/></label><br/>
+      <button type="submit">Book</button>
+    </form>
+    <h3>Appointments</h3>
+    <ul id="appointmentsList"></ul>
+  </div>
+
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
